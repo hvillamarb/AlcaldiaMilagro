@@ -15,9 +15,9 @@ Autor: Ing. Hamilton Villamar, MSc.
 ## Datos (`datos/`)
 
 - Fuente: [actas2027.cne.gob.ec](https://actas2027.cne.gob.ec/), consulta ciudadana de actas certificadas (dignidad ALCALDE, Guayas › Milagro).
-- **17 actas** transcritas el 29/11/2026: todas las publicadas para Milagro a esa hora, de 458 juntas en total.
+- **52 actas** transcritas el 29/11/2026 (corte 22:30): todas las publicadas para Milagro a esa hora, de 458 juntas en total.
 - Columnas: acta, junta, circunscripción, parroquia, zona, votos de las 10 candidaturas (en el orden del acta), blancos, nulos, sufragantes, `suma_calculada` y `cuadra`.
-- `cuadra = no` significa que votos + blancos + nulos no dan los sufragantes escritos en el acta. Hay 3 casos (actas 26243, 26355 y 26245). Conviene revisarlos contra la copia del delegado.
+- `cuadra = no` significa que votos + blancos + nulos no dan los sufragantes escritos en el acta. Hay 11 casos; el más grave es el acta 26223 (junta 29F), cuya suma da 522 frente a 301 sufragantes. Conviene revisarlos contra la copia del delegado.
 
 > Transcripción manual de actas manuscritas: puede contener errores de lectura. Ante cualquier duda, manda el PDF certificado del CNE. Estos datos no son el resultado oficial del cantón.
 

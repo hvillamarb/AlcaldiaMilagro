@@ -3,7 +3,7 @@
  "dignidad": "ALCALDE",
  "canton": "MILAGRO",
  "provincia": "GUAYAS",
- "transcrito": "2026-11-29",
+ "transcrito": "2026-11-29 22:30",
  "actas": [
   {
    "numero": "26167",
@@ -506,6 +506,1056 @@
      "MELANIE TORRES": 3,
      "FRANCISCO ASAN": 59,
      "JOHNY NOBOA": 20
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26174",
+   "junta": "7M",
+   "circunscripcion": "CIRCUNSCRIPCION RURAL",
+   "parroquia": "MARISCAL SUCRE/HUAQUES",
+   "zona": "-",
+   "cne": {
+    "sufragantes": 315,
+    "blancos": 58,
+    "nulos": 22,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 28,
+     "WALTER LUIS ROMERO": 4,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 8,
+     "JOHN QUINDE VELEZ": 49,
+     "FRANCISCO CEVALLOS": 63,
+     "DIANA SIERRA PENSO": 48,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 23,
+     "JOHNY NOBOA": 7
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26609",
+   "junta": "1M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "DIEZ DE AGOSTO",
+   "cne": {
+    "sufragantes": 140,
+    "blancos": 33,
+    "nulos": 16,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 3,
+     "WALTER LUIS ROMERO": 0,
+     "ZOILA LADY REINO": 1,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 9,
+     "FRANCISCO CEVALLOS": 38,
+     "DIANA SIERRA PENSO": 27,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 11,
+     "JOHNY NOBOA": 0
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26453",
+   "junta": "2M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "ESTATAL",
+   "cne": {
+    "sufragantes": 308,
+    "blancos": 24,
+    "nulos": 38,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 12,
+     "WALTER LUIS ROMERO": 4,
+     "ZOILA LADY REINO": 5,
+     "SEGUNDO RICARDO ARIAS PLAZA": 4,
+     "JOHN QUINDE VELEZ": 8,
+     "FRANCISCO CEVALLOS": 70,
+     "DIANA SIERRA PENSO": 74,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 51,
+     "JOHNY NOBOA": 13
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26445",
+   "junta": "1F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "ESTATAL",
+   "cne": {
+    "sufragantes": 320,
+    "blancos": 36,
+    "nulos": 68,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 17,
+     "WALTER LUIS ROMERO": 0,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 8,
+     "FRANCISCO CEVALLOS": 75,
+     "DIANA SIERRA PENSO": 41,
+     "MELANIE TORRES": 3,
+     "FRANCISCO ASAN": 61,
+     "JOHNY NOBOA": 9
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26562",
+   "junta": "1M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 292,
+    "blancos": 14,
+    "nulos": 32,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 8,
+     "WALTER LUIS ROMERO": 3,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 7,
+     "JOHN QUINDE VELEZ": 24,
+     "FRANCISCO CEVALLOS": 79,
+     "DIANA SIERRA PENSO": 57,
+     "MELANIE TORRES": 7,
+     "FRANCISCO ASAN": 45,
+     "JOHNY NOBOA": 13
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26566",
+   "junta": "5M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 286,
+    "blancos": 2,
+    "nulos": 30,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 6,
+     "WALTER LUIS ROMERO": 2,
+     "ZOILA LADY REINO": 5,
+     "SEGUNDO RICARDO ARIAS PLAZA": 5,
+     "JOHN QUINDE VELEZ": 30,
+     "FRANCISCO CEVALLOS": 76,
+     "DIANA SIERRA PENSO": 51,
+     "MELANIE TORRES": 4,
+     "FRANCISCO ASAN": 59,
+     "JOHNY NOBOA": 16
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26519",
+   "junta": "5F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 301,
+    "blancos": 13,
+    "nulos": 44,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 18,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 4,
+     "JOHN QUINDE VELEZ": 11,
+     "FRANCISCO CEVALLOS": 68,
+     "DIANA SIERRA PENSO": 47,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 78,
+     "JOHNY NOBOA": 16
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26567",
+   "junta": "6M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 284,
+    "blancos": 11,
+    "nulos": 24,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 12,
+     "WALTER LUIS ROMERO": 3,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 38,
+     "FRANCISCO CEVALLOS": 62,
+     "DIANA SIERRA PENSO": 57,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 59,
+     "JOHNY NOBOA": 12
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26520",
+   "junta": "6F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 287,
+    "blancos": 5,
+    "nulos": 33,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 9,
+     "WALTER LUIS ROMERO": 6,
+     "ZOILA LADY REINO": 1,
+     "SEGUNDO RICARDO ARIAS PLAZA": 3,
+     "JOHN QUINDE VELEZ": 10,
+     "FRANCISCO CEVALLOS": 74,
+     "DIANA SIERRA PENSO": 42,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 82,
+     "JOHNY NOBOA": 21
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26594",
+   "junta": "33M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 290,
+    "blancos": 20,
+    "nulos": 31,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 11,
+     "WALTER LUIS ROMERO": 2,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 29,
+     "FRANCISCO CEVALLOS": 69,
+     "DIANA SIERRA PENSO": 54,
+     "MELANIE TORRES": 3,
+     "FRANCISCO ASAN": 50,
+     "JOHNY NOBOA": 15
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26547",
+   "junta": "33F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 301,
+    "blancos": 16,
+    "nulos": 26,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 3,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 14,
+     "FRANCISCO CEVALLOS": 96,
+     "DIANA SIERRA PENSO": 51,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 70,
+     "JOHNY NOBOA": 17
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26595",
+   "junta": "34M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 286,
+    "blancos": 14,
+    "nulos": 33,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 8,
+     "WALTER LUIS ROMERO": 4,
+     "ZOILA LADY REINO": 3,
+     "SEGUNDO RICARDO ARIAS PLAZA": 4,
+     "JOHN QUINDE VELEZ": 18,
+     "FRANCISCO CEVALLOS": 77,
+     "DIANA SIERRA PENSO": 49,
+     "MELANIE TORRES": 9,
+     "FRANCISCO ASAN": 53,
+     "JOHNY NOBOA": 14
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26596",
+   "junta": "35M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 298,
+    "blancos": 6,
+    "nulos": 22,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 12,
+     "WALTER LUIS ROMERO": 3,
+     "ZOILA LADY REINO": 6,
+     "SEGUNDO RICARDO ARIAS PLAZA": 3,
+     "JOHN QUINDE VELEZ": 27,
+     "FRANCISCO CEVALLOS": 81,
+     "DIANA SIERRA PENSO": 61,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 57,
+     "JOHNY NOBOA": 15
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26600",
+   "junta": "39M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 271,
+    "blancos": 9,
+    "nulos": 27,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 17,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 5,
+     "SEGUNDO RICARDO ARIAS PLAZA": 0,
+     "JOHN QUINDE VELEZ": 23,
+     "FRANCISCO CEVALLOS": 70,
+     "DIANA SIERRA PENSO": 45,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 58,
+     "JOHNY NOBOA": 11
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26553",
+   "junta": "39F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 288,
+    "blancos": 12,
+    "nulos": 41,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 6,
+     "WALTER LUIS ROMERO": 0,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 11,
+     "FRANCISCO CEVALLOS": 80,
+     "DIANA SIERRA PENSO": 46,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 70,
+     "JOHNY NOBOA": 16
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26554",
+   "junta": "40F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 1",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO NORTE",
+   "cne": {
+    "sufragantes": 280,
+    "blancos": 30,
+    "nulos": 32,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 7,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 3,
+     "SEGUNDO RICARDO ARIAS PLAZA": 6,
+     "JOHN QUINDE VELEZ": 15,
+     "FRANCISCO CEVALLOS": 65,
+     "DIANA SIERRA PENSO": 37,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 61,
+     "JOHNY NOBOA": 18
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26329",
+   "junta": "25M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 289,
+    "blancos": 45,
+    "nulos": 17,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 8,
+     "WALTER LUIS ROMERO": 5,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 6,
+     "JOHN QUINDE VELEZ": 22,
+     "FRANCISCO CEVALLOS": 78,
+     "DIANA SIERRA PENSO": 44,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 44,
+     "JOHNY NOBOA": 12
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26219",
+   "junta": "25F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 282,
+    "blancos": 26,
+    "nulos": 21,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 7,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 3,
+     "SEGUNDO RICARDO ARIAS PLAZA": 7,
+     "JOHN QUINDE VELEZ": 10,
+     "FRANCISCO CEVALLOS": 77,
+     "DIANA SIERRA PENSO": 54,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 63,
+     "JOHNY NOBOA": 12
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26333",
+   "junta": "29M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 287,
+    "blancos": 18,
+    "nulos": 35,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 9,
+     "WALTER LUIS ROMERO": 3,
+     "ZOILA LADY REINO": 3,
+     "SEGUNDO RICARDO ARIAS PLAZA": 5,
+     "JOHN QUINDE VELEZ": 27,
+     "FRANCISCO CEVALLOS": 70,
+     "DIANA SIERRA PENSO": 43,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 60,
+     "JOHNY NOBOA": 9
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26223",
+   "junta": "29F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 301,
+    "blancos": 54,
+    "nulos": 34,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 15,
+     "WALTER LUIS ROMERO": 14,
+     "ZOILA LADY REINO": 5,
+     "SEGUNDO RICARDO ARIAS PLAZA": 13,
+     "JOHN QUINDE VELEZ": 24,
+     "FRANCISCO CEVALLOS": 75,
+     "DIANA SIERRA PENSO": 75,
+     "MELANIE TORRES": 84,
+     "FRANCISCO ASAN": 75,
+     "JOHNY NOBOA": 54
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26334",
+   "junta": "30M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 298,
+    "blancos": 14,
+    "nulos": 26,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 10,
+     "WALTER LUIS ROMERO": 6,
+     "ZOILA LADY REINO": 1,
+     "SEGUNDO RICARDO ARIAS PLAZA": 0,
+     "JOHN QUINDE VELEZ": 20,
+     "FRANCISCO CEVALLOS": 79,
+     "DIANA SIERRA PENSO": 56,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 63,
+     "JOHNY NOBOA": 22
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26224",
+   "junta": "30F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 284,
+    "blancos": 16,
+    "nulos": 27,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 5,
+     "WALTER LUIS ROMERO": 7,
+     "ZOILA LADY REINO": 2,
+     "SEGUNDO RICARDO ARIAS PLAZA": 4,
+     "JOHN QUINDE VELEZ": 10,
+     "FRANCISCO CEVALLOS": 78,
+     "DIANA SIERRA PENSO": 45,
+     "MELANIE TORRES": 3,
+     "FRANCISCO ASAN": 71,
+     "JOHNY NOBOA": 16
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26238",
+   "junta": "44F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 282,
+    "blancos": 29,
+    "nulos": 38,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 5,
+     "WALTER LUIS ROMERO": 4,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 4,
+     "JOHN QUINDE VELEZ": 12,
+     "FRANCISCO CEVALLOS": 71,
+     "DIANA SIERRA PENSO": 50,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 53,
+     "JOHNY NOBOA": 11
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26350",
+   "junta": "46M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 294,
+    "blancos": 15,
+    "nulos": 31,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 7,
+     "WALTER LUIS ROMERO": 5,
+     "ZOILA LADY REINO": 3,
+     "SEGUNDO RICARDO ARIAS PLAZA": 9,
+     "JOHN QUINDE VELEZ": 20,
+     "FRANCISCO CEVALLOS": 87,
+     "DIANA SIERRA PENSO": 43,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 57,
+     "JOHNY NOBOA": 10
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26251",
+   "junta": "57F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 350,
+    "blancos": 20,
+    "nulos": 30,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 3,
+     "WALTER LUIS ROMERO": 3,
+     "ZOILA LADY REINO": 1,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 16,
+     "FRANCISCO CEVALLOS": 95,
+     "DIANA SIERRA PENSO": 40,
+     "MELANIE TORRES": 2,
+     "FRANCISCO ASAN": 65,
+     "JOHNY NOBOA": 17
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26361",
+   "junta": "57M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 277,
+    "blancos": 17,
+    "nulos": 17,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 1,
+     "WALTER LUIS ROMERO": 5,
+     "ZOILA LADY REINO": 1,
+     "SEGUNDO RICARDO ARIAS PLAZA": 3,
+     "JOHN QUINDE VELEZ": 14,
+     "FRANCISCO CEVALLOS": 89,
+     "DIANA SIERRA PENSO": 42,
+     "MELANIE TORRES": 4,
+     "FRANCISCO ASAN": 64,
+     "JOHNY NOBOA": 17
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26303",
+   "junta": "109F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 297,
+    "blancos": 19,
+    "nulos": 29,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 6,
+     "WALTER LUIS ROMERO": 6,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 7,
+     "JOHN QUINDE VELEZ": 17,
+     "FRANCISCO CEVALLOS": 85,
+     "DIANA SIERRA PENSO": 47,
+     "MELANIE TORRES": 3,
+     "FRANCISCO ASAN": 68,
+     "JOHNY NOBOA": 10
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26414",
+   "junta": "110M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 284,
+    "blancos": 11,
+    "nulos": 35,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 12,
+     "WALTER LUIS ROMERO": 8,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 2,
+     "JOHN QUINDE VELEZ": 29,
+     "FRANCISCO CEVALLOS": 60,
+     "DIANA SIERRA PENSO": 58,
+     "MELANIE TORRES": 2,
+     "FRANCISCO ASAN": 53,
+     "JOHNY NOBOA": 15
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26421",
+   "junta": "117M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "MILAGRO",
+   "cne": {
+    "sufragantes": 219,
+    "blancos": 12,
+    "nulos": 27,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 6,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 5,
+     "SEGUNDO RICARDO ARIAS PLAZA": 3,
+     "JOHN QUINDE VELEZ": 17,
+     "FRANCISCO CEVALLOS": 59,
+     "DIANA SIERRA PENSO": 34,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 42,
+     "JOHNY NOBOA": 13
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26611",
+   "junta": "1M",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "VOTO EN CASA 1",
+   "cne": {
+    "sufragantes": 3,
+    "blancos": 0,
+    "nulos": 0,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 0,
+     "WALTER LUIS ROMERO": 0,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 1,
+     "JOHN QUINDE VELEZ": 0,
+     "FRANCISCO CEVALLOS": 1,
+     "DIANA SIERRA PENSO": 1,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 0,
+     "JOHNY NOBOA": 0
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26610",
+   "junta": "1F",
+   "circunscripcion": "CIRCUNSCRIPCION URBANA 2",
+   "parroquia": "MILAGRO",
+   "zona": "VOTO EN CASA 1",
+   "cne": {
+    "sufragantes": 3,
+    "blancos": 0,
+    "nulos": 1,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 0,
+     "WALTER LUIS ROMERO": 0,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 0,
+     "JOHN QUINDE VELEZ": 1,
+     "FRANCISCO CEVALLOS": 0,
+     "DIANA SIERRA PENSO": 1,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 0,
+     "JOHNY NOBOA": 0
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26178",
+   "junta": "3F",
+   "circunscripcion": "CIRCUNSCRIPCION RURAL",
+   "parroquia": "ROBERTO ASTUDILLO",
+   "zona": "-",
+   "cne": {
+    "sufragantes": 303,
+    "blancos": 28,
+    "nulos": 36,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 10,
+     "WALTER LUIS ROMERO": 2,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 24,
+     "JOHN QUINDE VELEZ": 4,
+     "FRANCISCO CEVALLOS": 81,
+     "DIANA SIERRA PENSO": 61,
+     "MELANIE TORRES": 1,
+     "FRANCISCO ASAN": 43,
+     "JOHNY NOBOA": 7
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26188",
+   "junta": "3M",
+   "circunscripcion": "CIRCUNSCRIPCION RURAL",
+   "parroquia": "ROBERTO ASTUDILLO",
+   "zona": "-",
+   "cne": {
+    "sufragantes": 299,
+    "blancos": 26,
+    "nulos": 25,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 16,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 6,
+     "SEGUNDO RICARDO ARIAS PLAZA": 15,
+     "JOHN QUINDE VELEZ": 10,
+     "FRANCISCO CEVALLOS": 65,
+     "DIANA SIERRA PENSO": 62,
+     "MELANIE TORRES": 6,
+     "FRANCISCO ASAN": 59,
+     "JOHNY NOBOA": 8
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26189",
+   "junta": "4M",
+   "circunscripcion": "CIRCUNSCRIPCION RURAL",
+   "parroquia": "ROBERTO ASTUDILLO",
+   "zona": "-",
+   "cne": {
+    "sufragantes": 293,
+    "blancos": 40,
+    "nulos": 25,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 20,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 4,
+     "SEGUNDO RICARDO ARIAS PLAZA": 14,
+     "JOHN QUINDE VELEZ": 15,
+     "FRANCISCO CEVALLOS": 76,
+     "DIANA SIERRA PENSO": 44,
+     "MELANIE TORRES": 5,
+     "FRANCISCO ASAN": 41,
+     "JOHNY NOBOA": 8
+    }
+   },
+   "delegado": {
+    "votos": {},
+    "blancos": null,
+    "nulos": null,
+    "sufragantes": null
+   }
+  },
+  {
+   "numero": "26185",
+   "junta": "10F",
+   "circunscripcion": "CIRCUNSCRIPCION RURAL",
+   "parroquia": "ROBERTO ASTUDILLO",
+   "zona": "-",
+   "cne": {
+    "sufragantes": 68,
+    "blancos": 5,
+    "nulos": 9,
+    "votos": {
+     "JUAN CARLOS HOLGUIN": 2,
+     "WALTER LUIS ROMERO": 1,
+     "ZOILA LADY REINO": 0,
+     "SEGUNDO RICARDO ARIAS PLAZA": 8,
+     "JOHN QUINDE VELEZ": 0,
+     "FRANCISCO CEVALLOS": 19,
+     "DIANA SIERRA PENSO": 12,
+     "MELANIE TORRES": 0,
+     "FRANCISCO ASAN": 7,
+     "JOHNY NOBOA": 5
     }
    },
    "delegado": {
