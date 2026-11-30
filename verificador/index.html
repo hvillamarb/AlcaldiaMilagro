@@ -68,6 +68,7 @@ input[type=text],input[type=number]{font:16px Inter,sans-serif;padding:10px 12px
     <div class="bar">
       <button class="pri" id="nueva">+ Registrar acta</button>
       <button id="csv">Copiar CSV</button>
+      <button id="sync">Actualizar desde el repo</button>
       <button id="expJson">Exportar JSON</button>
       <label class="file">Importar JSON<input type="file" id="impJson" accept=".json,application/json"></label>
     </div>
@@ -199,13 +200,25 @@ db = {
   collection: () => { const q = { limit: () => q, onSnapshot: cb => { const f = () => cb({ docs: Object.values(leer() || {}).map(d => ({ data: () => d })) }); subs.push(f); f(); return () => {}; } }; return q; }
 };
 $("#lblCne").hidden = true; $("#lblDel").hidden = true;
+async function sincronizar(manual) {
+  try {
+    const j = await (await fetch("../datos/actas.json?v=" + Date.now(), { cache: "no-store" })).json();
+    const m = leer() || {}; let nuevas = 0, act = 0;
+    for (const a of j.actas || []) {
+      const k = "a" + a.numero, prev = m[k];
+      if (!prev) { m[k] = a; nuevas++; }
+      else if (JSON.stringify(prev.cne) !== JSON.stringify(a.cne)) { m[k] = { ...prev, ...a, delegado: prev.delegado || a.delegado }; act++; }
+    }
+    escribir(m);
+    $("#status").textContent = "Datos del repo: " + (j.actas || []).length + " actas (corte " + (j.transcrito || "—") + ")" + (nuevas || act ? " · " + nuevas + " nuevas, " + act + " actualizadas." : ".");
+    if (manual) aviso("Sincronizado con el repositorio.");
+  } catch (e) { if (!leer()) escribir({}); $("#status").textContent = "No se pudo leer datos/actas.json; se muestran los datos guardados en este navegador."; }
+}
 (async () => {
-  if (!leer()) {
-    try { const j = await (await fetch("../datos/actas.json")).json(); const m = {}; for (const a of j.actas) m["a" + a.numero] = a; escribir(m); $("#status").textContent = "Cargadas " + j.actas.length + " actas desde datos/actas.json."; }
-    catch (e) { escribir({}); $("#status").textContent = "No se encontró datos/actas.json; empieza a registrar actas."; }
-  }
+  await sincronizar(false);
   db.collection("actas").limit(500).onSnapshot(s => { actas = s.docs.map(d => d.data()).filter(a => a && a.numero); render(); });
 })();
+$("#sync").addEventListener("click", () => sincronizar(true));
 $("#expJson").addEventListener("click", () => { const b = new Blob([JSON.stringify({ actas }, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "actas.json"; a.click(); });
 $("#impJson").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); const m = {}; for (const a of j.actas || []) if (a.numero) m["a" + a.numero] = a; escribir(m); aviso("Importadas " + Object.keys(m).length + " actas."); } catch (err) { aviso("Archivo no válido: " + err.message, true); } e.target.value = ""; });
 }
