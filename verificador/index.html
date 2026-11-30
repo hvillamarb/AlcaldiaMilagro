@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificador de actas Milagro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de control electoral, precisa y sin adornos
+   IDEA: la hoja de cotejo que el delegado llena junta por junta
+   PICTURE: el tablero de totales verificados con la fila de Asán resaltada
+   COLOUR and TYPE: azul noche y amarillo de campaña; verde ok, rojo diferencia; Space Grotesk + Inter
+   LAYOUT: totales arriba, alertas, tabla de juntas, formulario en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0b1522);--card:light-dark(#fff,#132235);--ink:light-dark(#0e1b2c,#eef3f9);--mute:light-dark(#516174,#9fb0c4);--line:light-dark(#d9e1ea,#24384f);--acc:#ffd84a;--ok:light-dark(#1d7a46,#5ccf8d);--bad:light-dark(#b42318,#ff7a6e);--bar:light-dark(#2f7fb8,#5aa9e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:20px 16px 64px}
+h1{font:700 clamp(26px,5vw,38px)/1.1 "Space Grotesk",Inter,sans-serif;margin:4px 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 32px/1.1 "Space Grotesk",Inter,sans-serif}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.bad b{color:var(--bad)}.kpi.ok b{color:var(--ok)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
+.row .n{font-weight:600}.row .v{font-weight:700;white-space:nowrap;text-align:right}
+.row .t{grid-column:1/-1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--bar);border-radius:99px}
+.row.fav .n,.row.fav .v{color:light-dark(#8a6a00,var(--acc))}.row.fav .t i{background:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.badge.ok{background:light-dark(#e3f5ea,#163626);color:var(--ok)}.badge.bad{background:light-dark(#fde8e6,#3a1714);color:var(--bad)}.badge.pend{background:var(--line);color:var(--mute)}
+button,.file{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;position:relative}
+button.pri,.file.pri{background:var(--acc);color:#14202e;border-color:var(--acc)}
+button.link{min-height:36px;padding:4px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid #8cc0e6;outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=number]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;gap:6px 10px;align-items:center;margin-top:8px}
+.cmp .h{font-size:13px;color:var(--mute);font-weight:600}
+.cmp .diff{outline:2px solid var(--bad);border-radius:10px}
+.msg{border-left:4px solid var(--acc);background:light-dark(#fff8dc,#2a2612);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:15px}
+.msg.err{border-color:var(--bad);background:light-dark(#fdecec,#2c1515)}
+.alert li{margin:4px 0}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) 76px 76px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Verificador de actas · Alcaldía de Milagro</h1>
+  <p class="mute">Actas certificadas del CNE (actas2027.cne.gob.ec), junta por junta, cotejadas con las copias de los delegados. Totales solo de las actas transcritas aquí; no es el resultado oficial del cantón. Los datos se guardan en este navegador: usa Exportar/Importar JSON para compartirlos.</p>
+  <div class="kpis" id="kpis"></div>
+  <section class="card"><h2>Votos sumados de las actas transcritas</h2><div id="tot"><p class="mute">Cargando…</p></div></section>
+  <section class="card" id="alertas" hidden><h2>Alertas</h2><ul class="alert" id="alertList"></ul></section>
+  <section class="card">
+    <h2>Juntas</h2>
+    <div class="bar">
+      <button class="pri" id="nueva">+ Registrar acta</button>
+      <button id="csv">Copiar CSV</button>
+      <button id="expJson">Exportar JSON</button>
+      <label class="file">Importar JSON<input type="file" id="impJson" accept=".json,application/json"></label>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Junta</th><th>Parroquia / zona</th><th class="num">Asán</th><th class="num">Cevallos</th><th class="num">Sufrag.</th><th>Acta CNE</th><th>Delegado</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  <div id="msg"></div>
+  <section class="card" id="form" hidden>
+    <h2 id="ftit">Registrar acta</h2>
+    <div class="grid">
+      <label>N.º de acta CNE<input type="text" id="f_numero" inputmode="numeric"></label>
+      <label>Junta (ej. 8F)<input type="text" id="f_junta"></label>
+      <label>Parroquia<input type="text" id="f_parroquia"></label>
+      <label>Zona<input type="text" id="f_zona"></label>
+    </div>
+    <div class="bar">
+      <label class="file" id="lblCne">Leer acta CNE (captura)<input type="file" accept="image/*" multiple data-lado="cne"></label>
+      <label class="file" id="lblDel">Leer copia del delegado (foto)<input type="file" accept="image/*" multiple data-lado="del"></label>
+    </div>
+    <div class="cmp" id="cmp"></div>
+    <p id="chk" class="mute"></p>
+    <div class="bar"><button class="pri" id="guardar">Guardar</button><button id="cancelar">Cancelar</button></div>
+  </section>
+  <p class="mute" id="status"></p>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = n => Number(n || 0).toLocaleString("es-EC");
+const CANDS = ["JUAN CARLOS HOLGUIN","WALTER LUIS ROMERO","ZOILA LADY REINO","SEGUNDO RICARDO ARIAS PLAZA","JOHN QUINDE VELEZ","FRANCISCO CEVALLOS","DIANA SIERRA PENSO","MELANIE TORRES","FRANCISCO ASAN","JOHNY NOBOA"];
+const FAV = "FRANCISCO ASAN";
+const CAMPOS = [...CANDS, "BLANCOS", "NULOS", "SUFRAGANTES"];
+const key = c => c === "BLANCOS" ? "blancos" : c === "NULOS" ? "nulos" : c === "SUFRAGANTES" ? "sufragantes" : null;
+let db = null, sample = null, actas = [], ed = null;
+
+function aviso(t, err) { $("#msg").innerHTML = t ? '<div class="msg' + (err ? " err" : "") + '">' + esc(t) + "</div>" : ""; }
+const get = (lado, c) => { if (!lado) return null; const k = key(c); return k ? lado[k] : (lado.votos || {})[c]; };
+const vacio = () => ({votos: {}, blancos: null, nulos: null, sufragantes: null});
+function cuadra(l) { if (!l || l.sufragantes == null) return null; const s = CANDS.reduce((a, c) => a + (Number(l.votos?.[c]) || 0), 0) + (Number(l.blancos) || 0) + (Number(l.nulos) || 0); return s === Number(l.sufragantes); }
+function difs(a) { if (!a.cne || !a.delegado || a.delegado.sufragantes == null) return null; return CAMPOS.filter(c => get(a.delegado, c) != null && Number(get(a.cne, c)) !== Number(get(a.delegado, c))); }
+
+function render() {
+  const n = actas.length, incons = actas.filter(a => cuadra(a.cne) === false), conDel = actas.filter(a => difs(a) !== null), conDif = actas.filter(a => (difs(a) || []).length);
+  $("#kpis").innerHTML = [[nf(n) + " / 458", "actas transcritas", ""], [nf(conDel.length), "cotejadas con delegado", "ok"], [nf(conDif.length), "con diferencias", conDif.length ? "bad" : ""], [nf(incons.length), "actas que no cuadran", incons.length ? "bad" : ""]]
+    .map(([a, b, c]) => '<div class="kpi ' + c + '"><b>' + esc(a) + "</b><span>" + esc(b) + "</span></div>").join("");
+  const tot = {}; let val = 0, bl = 0, nu = 0, su = 0;
+  for (const a of actas) { for (const c of CANDS) { const v = Number(a.cne?.votos?.[c]) || 0; tot[c] = (tot[c] || 0) + v; val += v; } bl += Number(a.cne?.blancos) || 0; nu += Number(a.cne?.nulos) || 0; su += Number(a.cne?.sufragantes) || 0; }
+  const orden = CANDS.map(c => [c, tot[c] || 0]).sort((x, y) => y[1] - x[1]);
+  $("#tot").innerHTML = n ? orden.map(([c, v]) => { const p = val ? v * 100 / val : 0; return '<div class="row' + (c === FAV ? " fav" : "") + '"><span class="n">' + esc(c) + '</span><span class="v">' + p.toFixed(2).replace(".", ",") + " % · " + nf(v) + '</span><div class="t"><i style="width:' + p + '%"></i></div></div>'; }).join("") +
+    '<p class="mute">' + nf(su) + " sufragantes en estas actas · válidos " + nf(val) + " · blancos " + nf(bl) + " · nulos " + nf(nu) + "</p>" : '<p class="mute">Aún no hay actas transcritas. Pulsa “Registrar acta”.</p>';
+  const al = [...incons.map(a => "Junta " + a.junta + " (acta " + a.numero + "): la suma de votos + blancos + nulos no da los sufragantes del acta CNE."),
+    ...conDif.map(a => "Junta " + a.junta + " (acta " + a.numero + "): diferencias con la copia del delegado en " + difs(a).map(c => c.toLowerCase()).join(", ") + ".")];
+  $("#alertas").hidden = !al.length; $("#alertList").innerHTML = al.map(t => "<li>" + esc(t) + "</li>").join("");
+  const ord = [...actas].sort((a, b) => String(a.parroquia + a.zona + a.junta).localeCompare(String(b.parroquia + b.zona + b.junta), "es", {numeric: true}));
+  $("#tb").innerHTML = ord.map(a => {
+    const q = cuadra(a.cne), d = difs(a);
+    const bc = q === false ? '<span class="badge bad">No cuadra</span>' : q ? '<span class="badge ok">Cuadra</span>' : '<span class="badge pend">Incompleta</span>';
+    const bd = d === null ? '<span class="badge pend">Sin copia</span>' : d.length ? '<span class="badge bad">' + d.length + " diferencia(s)</span>" : '<span class="badge ok">Coincide</span>';
+    return "<tr><td>" + esc(a.junta) + "</td><td>" + esc(a.parroquia) + (a.zona && a.zona !== "-" ? " · " + esc(a.zona) : "") + '</td><td class="num">' + esc(nf(a.cne?.votos?.[FAV])) + '</td><td class="num">' + esc(nf(a.cne?.votos?.["FRANCISCO CEVALLOS"])) + '</td><td class="num">' + esc(nf(a.cne?.sufragantes)) + "</td><td>" + bc + "</td><td>" + bd + '</td><td><button class="link" data-ed="' + esc(a.numero) + '">Editar</button></td></tr>';
+  }).join("") || '<tr><td colspan="8" class="mute">Sin actas.</td></tr>';
+}
+
+function abrir(a) {
+  ed = JSON.parse(JSON.stringify(a || {numero: "", junta: "", parroquia: "", zona: "", cne: vacio(), delegado: vacio()}));
+  ed.cne ||= vacio(); ed.delegado ||= vacio();
+  for (const f of ["numero", "junta", "parroquia", "zona"]) $("#f_" + f).value = ed[f] || "";
+  $("#ftit").textContent = a ? "Editar acta " + a.numero : "Registrar acta";
+  pintarCmp(); $("#form").hidden = false; $("#form").scrollIntoView({behavior: "smooth"});
+}
+function pintarCmp() {
+  $("#cmp").innerHTML = '<span class="h">Campo (orden del acta)</span><span class="h">Acta CNE</span><span class="h">Delegado</span>' + CAMPOS.map(c => {
+    const a = get(ed.cne, c), b = get(ed.delegado, c), dif = a != null && b != null && Number(a) !== Number(b);
+    return "<span>" + esc(c.charAt(0) + c.slice(1).toLowerCase()) + '</span><input type="number" inputmode="numeric" aria-label="' + esc(c) + ' acta CNE" data-l="cne" data-c="' + esc(c) + '" value="' + esc(a ?? "") + '"' + (dif ? ' class="diff"' : "") + '><input type="number" inputmode="numeric" aria-label="' + esc(c) + ' delegado" data-l="delegado" data-c="' + esc(c) + '" value="' + esc(b ?? "") + '"' + (dif ? ' class="diff"' : "") + ">";
+  }).join("");
+  const q1 = cuadra(ed.cne), q2 = cuadra(ed.delegado);
+  $("#chk").textContent = "Acta CNE: " + (q1 == null ? "faltan datos" : q1 ? "cuadra ✓" : "no cuadra ⚠") + " · Copia del delegado: " + (q2 == null ? "sin datos" : q2 ? "cuadra ✓" : "no cuadra ⚠");
+}
+$("#cmp").addEventListener("change", e => {
+  const l = e.target.dataset.l, c = e.target.dataset.c; if (!l) return;
+  const v = e.target.value === "" ? null : Number(e.target.value), k = key(c);
+  if (k) ed[l][k] = v; else { ed[l].votos ||= {}; if (v == null) delete ed[l].votos[c]; else ed[l].votos[c] = v; }
+  pintarCmp();
+});
+$("#tb").addEventListener("click", e => { const n = e.target.dataset.ed; if (n) abrir(actas.find(a => String(a.numero) === n)); });
+$("#nueva").addEventListener("click", () => abrir(null));
+$("#cancelar").addEventListener("click", () => { $("#form").hidden = true; ed = null; });
+$("#guardar").addEventListener("click", async () => {
+  for (const f of ["numero", "junta", "parroquia", "zona"]) ed[f] = $("#f_" + f).value.trim().toUpperCase();
+  if (!/^\d+$/.test(ed.numero)) return aviso("Escribe el número de acta del CNE (solo dígitos).", true);
+  if (!ed.junta) return aviso("Escribe la junta (ej. 8F).", true);
+  if (!db) return aviso("Sin conexión al almacenamiento compartido.", true);
+  ed.actualizado = new Date().toISOString();
+  try { await db.doc("actas/a" + ed.numero).set(ed); $("#form").hidden = true; aviso("Acta " + ed.numero + " guardada."); ed = null; }
+  catch (err) { aviso("No se pudo guardar: " + (err.message || err), true); }
+});
+
+document.addEventListener("change", async e => {
+  const lado = e.target.dataset?.lado; if (!lado) return;
+  const files = [...e.target.files]; e.target.value = ""; if (!files.length || !ed) return;
+  if (!sample) return aviso("La lectura automática no está disponible aquí; escribe los números a mano.", true);
+  aviso("Leyendo " + (lado === "cne" ? "el acta del CNE" : "la copia del delegado") + "…");
+  const prompt = "Imágenes de un acta de escrutinio de Ecuador, dignidad ALCALDE, cantón Milagro. Lee los números (usa las cifras en casillas y confírmalas con lo escrito en letras). Responde SOLO un objeto JSON: " +
+    '{"numero":"n.º de acta si aparece o null","junta":"ej. 8F o null","parroquia":"texto o null","zona":"texto o null","sufragantes":n,"blancos":n,"nulos":n,"votos":{' + CANDS.map(c => '"' + c + '":n').join(",") + "}}. Usa null para lo que no se vea con claridad. No inventes valores.";
+  try {
+    const r = await sample(prompt, {images: files, modelTier: "complex"});
+    const m = String(r.text || "").match(/\{[\s\S]*\}/); if (!m) throw new Error("respuesta sin JSON");
+    const x = JSON.parse(m[0]), t = lado === "cne" ? ed.cne : ed.delegado;
+    for (const k of ["sufragantes", "blancos", "nulos"]) if (Number.isFinite(Number(x[k])) && x[k] !== null) t[k] = Number(x[k]);
+    for (const c of CANDS) { const v = x.votos?.[c]; if (v !== null && v !== undefined && Number.isFinite(Number(v))) t.votos[c] = Number(v); }
+    for (const f of ["numero", "junta", "parroquia", "zona"]) if (x[f] && !$("#f_" + f).value) $("#f_" + f).value = String(x[f]).toUpperCase();
+    pintarCmp(); aviso("Revisa los números leídos contra la imagen antes de guardar.");
+  } catch (err) { aviso(err?.code === "rate_limited" ? "Demasiadas lecturas seguidas; espera un momento." : "No se pudo leer la imagen: " + (err.message || err), true); }
+});
+
+$("#csv").addEventListener("click", async () => {
+  const head = ["acta", "junta", "parroquia", "zona", ...CANDS, "blancos", "nulos", "sufragantes", "cuadra", "diferencias_delegado"];
+  const rows = actas.map(a => [a.numero, a.junta, a.parroquia, a.zona, ...CANDS.map(c => a.cne?.votos?.[c] ?? ""), a.cne?.blancos ?? "", a.cne?.nulos ?? "", a.cne?.sufragantes ?? "", cuadra(a.cne) ? "si" : "no", (difs(a) || []).join(" / ")]);
+  const txt = [head, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+  try { await navigator.clipboard.writeText(txt); aviso("CSV copiado. Pégalo en Excel o Google Sheets."); } catch (e) { aviso("No se pudo copiar al portapapeles.", true); }
+});
+
+/* ---------- almacenamiento local (versión independiente, sin Claude) ---------- */
+const LS = "verificador-actas-milagro";
+const subs = [];
+const leer = () => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } };
+const escribir = m => { try { localStorage.setItem(LS, JSON.stringify(m)); } catch (e) {} subs.forEach(f => f()); };
+db = {
+  doc: p => ({ set: async d => { const m = leer() || {}; m[p.split("/")[1]] = d; escribir(m); } }),
+  collection: () => { const q = { limit: () => q, onSnapshot: cb => { const f = () => cb({ docs: Object.values(leer() || {}).map(d => ({ data: () => d })) }); subs.push(f); f(); return () => {}; } }; return q; }
+};
+$("#lblCne").hidden = true; $("#lblDel").hidden = true;
+(async () => {
+  if (!leer()) {
+    try { const j = await (await fetch("../datos/actas.json")).json(); const m = {}; for (const a of j.actas) m["a" + a.numero] = a; escribir(m); $("#status").textContent = "Cargadas " + j.actas.length + " actas desde datos/actas.json."; }
+    catch (e) { escribir({}); $("#status").textContent = "No se encontró datos/actas.json; empieza a registrar actas."; }
+  }
+  db.collection("actas").limit(500).onSnapshot(s => { actas = s.docs.map(d => d.data()).filter(a => a && a.numero); render(); });
+})();
+$("#expJson").addEventListener("click", () => { const b = new Blob([JSON.stringify({ actas }, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "actas.json"; a.click(); });
+$("#impJson").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); const m = {}; for (const a of j.actas || []) if (a.numero) m["a" + a.numero] = a; escribir(m); aviso("Importadas " + Object.keys(m).length + " actas."); } catch (err) { aviso("Archivo no válido: " + err.message, true); } e.target.value = ""; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conteo seccionales 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f6f9,#0f141a);--card:light-dark(#fff,#18202a);--ink:light-dark(#122033,#e7edf4);
+  --mute:light-dark(#5b6878,#9aa8b8);--line:light-dark(#e3e8ee,#2a3542);--blue:#2f7fb8;--blue2:light-dark(#e8f2fa,#15324a);--warn:#b4561a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:20px;letter-spacing:.5px}
+header span{color:var(--mute);font-size:14px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font:700 clamp(30px,6vw,44px)/1.05 "Source Serif 4",serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid #b9d6ec;background:var(--blue2);color:var(--blue);font-weight:700;border-radius:999px;padding:6px 14px}
+.badge i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.badge.vivo i{animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.badge.vivo i{animation:none}}
+.corte{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 18px;flex-wrap:wrap}
+button,.btn{font:600 16px Montserrat,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--blue);background:var(--card);color:var(--blue);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #8cc0e6;outline-offset:2px}
+button[disabled]{opacity:.6;cursor:default}
+.actas{display:flex;justify-content:space-between;font-weight:700;color:var(--blue);font-size:18px}
+.actas b{color:var(--ink)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 18px}
+.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .6s}
+.cand{padding:14px 12px;border-bottom:1px solid var(--line)}
+.cand.lider{background:var(--blue);color:#fff;border-radius:14px;border:0}
+.cand.lider .bar{background:rgba(255,255,255,.3)}.cand.lider .bar>i{background:#fff}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row .n{font-weight:700;font-size:18px}.row .p{font-weight:700;white-space:nowrap}
+.row small{opacity:.85;white-space:nowrap}
+.cand .bar{margin:8px 0 0;height:9px}
+input[type=search]{width:100%;font:16px Montserrat,sans-serif;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-height:44px}
+.lista a{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lista a span{color:var(--blue);font-weight:600}
+.lista h3{margin:18px 0 2px;color:var(--blue);font-size:14px;text-transform:uppercase}
+.aviso{border-left:4px solid var(--warn);background:light-dark(#fff4ec,#2a1c12);padding:12px 14px;border-radius:8px;margin:0 0 16px;font-size:15px;overflow-wrap:anywhere}
+.mute{color:var(--mute);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+a.volver{color:var(--blue);font-weight:600;text-decoration:none}
+footer{margin-top:20px}
+</style>
+</head>
+<body>
+<header><b>CONTEO LOCAL</b><span>Elecciones seccionales · 29 nov. 2026</span></header>
+<main>
+  <div id="aviso"></div>
+  <div id="vista"></div>
+  <footer class="mute">
+    <p id="estadoAuto"></p>
+    <p>Sin servidor: <label>cargar un archivo JSON <input type="file" id="archivo" accept=".json,application/json"></label></p>
+  </footer>
+</main>
+<script src="adapter.js"></script>
+<script>
+{
+const CADA = 60;                       // segundos entre actualizaciones automáticas
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const fmt = n => Number(n || 0).toLocaleString("es-EC");
+const hora = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit",hour12:false}) + " | " + d.toLocaleDateString("es-EC",{day:"numeric",month:"short",year:"numeric"}); };
+
+let datos = null, firma = "", cargando = false, ultimoMsg = "", restante = CADA;
+
+const idDe = d => (d.tipo === "prefectura" ? "prefecturas/" : "alcaldias/") + (d.tipo === "prefectura" ? slug(d.provincia) : slug(d.canton) + "-" + slug(d.provincia));
+
+async function actualizar(manual) {
+  if (cargando) return;
+  cargando = true; ultimoMsg = ""; pintar();
+  try {
+    const r = await fetch("/api/resultados", {cache: "no-store"});
+    const j = await r.json();
+    if (j.error) throw new Error("La fuente respondió con error: " + j.error);
+    recibir(j.datos, j.descargado, manual);
+  } catch (e) {
+    $("#aviso").innerHTML = '<div class="aviso">' + esc(e.message || e) + "</div>";
+  } finally { cargando = false; restante = CADA; pintar(); }
+}
+
+function recibir(raw, descargado, manual) {
+  const n = adaptar(raw);
+  n.actualizado = n.actualizado || descargado || new Date().toISOString();
+  const f = JSON.stringify(n.dignidades);
+  if (manual && f === firma) ultimoMsg = "Ya tienes el último corte";
+  firma = f; datos = n; $("#aviso").innerHTML = "";
+}
+
+function vistaLista() {
+  const q = slug($("#q")?.value || "");
+  const grupos = {};
+  for (const d of datos?.dignidades || []) {
+    const nombre = d.tipo === "prefectura" ? "Prefectura de " + d.provincia : d.canton;
+    if (q && !slug(nombre + " " + d.provincia).includes(q)) continue;
+    (grupos[d.provincia] ||= []).push({d, nombre});
+  }
+  const html = Object.keys(grupos).sort().map(p => "<h3>" + esc(p) + "</h3>" +
+    grupos[p].sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(({d,nombre}) =>
+      '<a href="#' + esc(idDe(d)) + '">' + esc(nombre) + "<span>" + (d.tipo === "prefectura" ? "Prefectura" : "Alcaldía") + " ›</span></a>").join("")).join("");
+  return html || '<p class="mute">' + (datos ? "Sin coincidencias." : "Esperando datos de la fuente…") + "</p>";
+}
+
+function vistaDetalle(d) {
+  const tot = d.candidatos.reduce((s,c)=>s+Number(c.votos||0),0);
+  const cs = [...d.candidatos].sort((a,b)=>b.votos-a.votos);
+  const pct = Math.max(0, Math.min(100, Number(d.actas_pct)||0));
+  return '<div class="top"><a class="volver" href="#">‹ Todos los cantones</a></div>' +
+    '<span class="badge ' + (pct < 100 ? "vivo" : "") + '"><i></i>' + (pct >= 100 ? "Conteo completo" : "En conteo") + "</span>" +
+    "<h1>" + esc(d.tipo === "prefectura" ? d.provincia : d.canton) + "</h1>" +
+    '<p class="sub">' + (d.tipo === "prefectura" ? "Prefectura" : "Cantón de " + esc(d.provincia)) + "</p>" +
+    '<div class="card"><div class="corte"><span>' + (ultimoMsg ? esc(ultimoMsg) + " (" + esc(hora(datos.actualizado).split(" |")[0]) + ")" : "Actualizado: " + esc(hora(datos.actualizado))) +
+    '</span><button id="act" ' + (cargando ? "disabled" : "") + ">" + (cargando ? "Actualizando…" : "↻ Actualizar") + "</button></div>" +
+    '<div class="actas">ACTAS VALIDADAS <b>' + pct.toLocaleString("es-EC",{minimumFractionDigits:1,maximumFractionDigits:1}) + " %</b></div>" +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    cs.map((c,i) => { const p = tot ? c.votos*100/tot : 0;
+      return '<div class="cand ' + (i===0 && tot ? "lider" : "") + '"><div class="row"><span class="n">' + esc(c.nombre) + '</span><span class="p">' + (tot ? p.toFixed(2).replace(".",",") + " %" : "—") +
+        '</span></div><div class="row"><small>● Lista ' + esc(c.lista) + "</small><small>" + fmt(c.votos) + ' votos</small></div><div class="bar"><i style="width:' + p + '%"></i></div></div>'; }).join("") +
+    '<p class="mute">Total de votos válidos contabilizados: ' + fmt(tot) + ". Porcentajes sobre votos válidos del corte.</p></div>";
+}
+
+function pintar() {
+  const h = location.hash.slice(1);
+  const d = datos?.dignidades.find(x => idDe(x) === h);
+  const foco = document.activeElement?.id;
+  if (d) $("#vista").innerHTML = vistaDetalle(d);
+  else {
+    if (!$("#q")) $("#vista").innerHTML = '<h1>Resultados en vivo</h1><p class="sub">Alcaldías y prefecturas, según la fuente configurada.</p><input type="search" id="q" placeholder="Busca tu provincia o cantón" aria-label="Buscar"><div class="lista" id="lista"></div>';
+    $("#lista").innerHTML = vistaLista();
+    if (h && datos) $("#lista").insertAdjacentHTML("afterbegin", '<p class="aviso">No hay datos para “' + esc(h) + '” en la fuente todavía.</p>');
+  }
+  if (foco === "act") $("#act")?.focus();
+  $("#estadoAuto").textContent = cargando ? "Consultando la fuente…" : "Próxima actualización automática en " + restante + " s.";
+}
+
+document.addEventListener("click", e => { if (e.target.id === "act") actualizar(true); });
+document.addEventListener("input", e => { if (e.target.id === "q") $("#lista").innerHTML = vistaLista(); });
+addEventListener("hashchange", () => { if (!location.hash.slice(1)) $("#vista").innerHTML = ""; ultimoMsg = ""; pintar(); });
+$("#archivo").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { recibir(JSON.parse(await f.text()), new Date(f.lastModified).toISOString(), false); }
+  catch (err) { $("#aviso").innerHTML = '<div class="aviso">' + esc(err.message) + "</div>"; }
+  pintar();
+});
+setInterval(() => { if (cargando) return; restante--; if (restante <= 0) actualizar(false); else $("#estadoAuto").textContent = "Próxima actualización automática en " + restante + " s."; }, 1000);
+pintar(); actualizar(false);
+}
+</script>
+</body>
+</html>

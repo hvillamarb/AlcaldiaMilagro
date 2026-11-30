@@ -1,0 +1,17 @@
+{
+  "_nota": "DATOS FICTICIOS SOLO PARA PROBAR LA INTERFAZ. No son resultados reales.",
+  "actualizado": "2026-11-29T18:25:00",
+  "dignidades": [
+    { "tipo": "alcaldia", "provincia": "Prueba", "canton": "Cantón de prueba", "actas_pct": 37.4,
+      "candidatos": [
+        { "nombre": "Candidato A (ficticio)", "lista": "1", "votos": 15230 },
+        { "nombre": "Candidata B (ficticia)", "lista": "2", "votos": 12110 },
+        { "nombre": "Candidato C (ficticio)", "lista": "3", "votos": 4380 }
+      ] },
+    { "tipo": "prefectura", "provincia": "Prueba", "canton": "", "actas_pct": 21.0,
+      "candidatos": [
+        { "nombre": "Candidata D (ficticia)", "lista": "4", "votos": 80321 },
+        { "nombre": "Candidato E (ficticio)", "lista": "5", "votos": 79904 }
+      ] }
+  ]
+}

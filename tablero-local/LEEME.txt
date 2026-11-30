@@ -1,0 +1,18 @@
+TABLERO LOCAL DE CONTEO - Seccionales 29 nov. 2026
+
+1) Probar la interfaz (datos FICTICIOS):
+   python3 server.py --fuente ejemplo.json
+   Abre http://localhost:8080
+
+2) Conectar datos reales:
+   - En Chrome de escritorio abre la página de resultados (Primicias o CNE),
+     F12 > Network > Fetch/XHR, recarga y pulsa "Actualizar" en Milagro.
+   - Copia la URL del JSON que aparece y ejecuta:
+     python3 server.py --fuente "URL_DEL_JSON"
+   - Si el tablero dice "La fuente tiene otro formato", edita adapter.js
+     (es el único archivo a ajustar) según la estructura de Response.
+   - Abre http://localhost:8080/#alcaldias/milagro-guayas
+
+Se actualiza solo cada 60 s (CADA en index.html). El servidor consulta la
+fuente como máximo una vez cada 30 s (--cada). Respeta los términos de uso
+de la fuente que conectes.
